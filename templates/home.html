@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Home</title>
+</head>
+<body>
+    <h1>Library Books</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="{{ url_for('home') }}">
+        <input type="text" name="search" placeholder="Search for a book...">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <h2>Sort by:</h2>
+    <a href="{{ url_for('home', sort_by='title_asc') }}">Title (Sort ascending)</a> |
+    <a href="{{ url_for('home', sort_by='title_desc') }}">Title (Sort descending)</a> |
+    <a href="{{ url_for('home', sort_by='author_asc') }}">Author (Sort ascending)</a> |
+    <a href="{{ url_for('home', sort_by='author_desc') }}">Author (Sort descending)</a>
+
+    <ul>
+    {% for book in books %}
+        <li>{{ book.title }} — {{ book.author.name }}</li>
+        <form action="{{ url_for('delete_book', book_id=book.id) }}" method="POST" style="display:inline;">
+    <button type="submit">Delete Book</button>
+    </form>
+    {% endfor %}
+    </ul>
+</body>
+</html>
